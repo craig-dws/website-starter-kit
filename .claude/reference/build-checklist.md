@@ -96,6 +96,9 @@ change a standard there, this is the per-page tick-list.
   in `get-post-tree` that a multi-paragraph passage is a single element, since `html-to-page` otherwise
   splits `<p>` tags into separate elements; consolidate if it split (see limitations.md).
 - Structure is shallow and sensibly grouped, scannable by a person.
+- **After any template change that applies to pages, one page under it still opens in the builder.**
+  The template's content slot is a Template Content Area, never Post Content (`build-standards.md`). Every page can render perfectly while the builder refuses all of them, so
+  this is a person's check in their logged-in browser, like the page editability check below.
 - **The page is verified as editable the way the project's builder file says** (for example, on a
   block theme: no invalid-content warning on any block in the editor, and every ACF field showing
   its content; on WPBakery: the page opens in its editor as elements, with no visible `[vc_` text and

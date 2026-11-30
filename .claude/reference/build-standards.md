@@ -153,6 +153,19 @@ The output must be navigable and editable by a person in the builder, not just c
   emits one Fundamental Text element per `<p>`; consolidate if it split (see `limitations.md`).
 - **Keep the structure shallow and sensibly grouped** (Section > Container > named groups) so a
   human can scan it. Do not nest for the sake of it.
+- **A template that wraps Breakdance-built pages holds a Template Content Area, never Post Content,
+  and is proven by opening a page under it in the builder.** A page template's job here is
+  the site-wide wrapper around each page's own design, for example a container whose tag is `main`
+  to give every page its main landmark. The page's design renders through the template's content
+  slot, so the wrong element can render every page perfectly and still lock them all: Breakdance only
+  opens a page for editing when its template contains a real Template Content Area, and otherwise
+  shows "This post can't be edited directly". **Rendering correctly is not evidence.** After creating
+  or changing any template that applies to pages, a person opens one page under it in the builder
+  before the template counts as done. **The exception is the single-post template for blog posts**,
+  which renders the article through Post Content on purpose, because posts are edited in the
+  WordPress editor (`prompts/blog.md`). *Found on Ende Urology, 30 November 2026: the "Page (main
+  landmark)" template was built with Post Content inside its `main` container. Twelve pages measured
+  identical before and after, and the builder refused to open any of them.*
 
 ## Accessibility (WCAG 2.2 AA, human-certified)
 - Sane heading order, contrast meets AA, visible focus states, correct alt text.

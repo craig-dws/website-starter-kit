@@ -66,6 +66,11 @@ You are doing the pre-launch final check on the built **staging** site. **Read-o
    per page, sensible heading order, semantic landmarks, alt text on content images, `lang` set, a
    canonical per page, and images sized and optimised (flag an obviously oversized image).
 
+   **A missing `main` landmark is fixed with a page template, and that fix has its own check.** The
+   template wraps the page in a container tagged `main` around a Template Content Area, never Post
+   Content, and a person then opens one page under it in the builder (`build-standards.md`). Post
+   Content renders every page perfectly and locks them all out of the builder.
+
    **Judge a focus ring by tabbing to the control, never by a script.** A programmatic `.focus()`
    reports `outline: 0px` even when the rule is applying, because the headless window has no true
    focus, and `:focus-visible` still matches, so the reading looks trustworthy. Press Tab and read

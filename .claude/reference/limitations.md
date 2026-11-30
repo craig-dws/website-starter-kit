@@ -255,6 +255,18 @@ build prefixes them as `.claude/reference/class-naming.md` says (`sw-`, `gb-`, `
   tree, which is a large read to do mid-build. **→** Treat a global-settings cleanup as its own short
   standalone job, not something tacked onto a page build, and check the compiled per-post CSS before
   removing anything a live page may still use.
+- **A page template can render every page and still lock all of them out of the builder.**
+  *(3.0.1, found 2026-11-30 on Ende Urology)* The "Page (main landmark)" template (chat 59) wrapped
+  each page in a Container tagged `main` holding **Post Content**. Twelve pages measured identical
+  before and after, logged out, and the builder then refused every page: "The template does not
+  contain a Template Content Area element. Therefore, the posts it applies to are not editable in
+  Breakdance." **→** A template that applies to Breakdance-designed pages holds a Template Content
+  Area, which appears to render as a `div` classed `bde-themeless-template-content-area` on a
+  theme-free site (read from staging, not yet proven in the builder); `bde-post-content` in a page
+  template is the fault. Open one page under the template in the
+  builder before calling it done, because no logged-out reading can show this. The single-post blog
+  template is the exception: Post Content is right there, because posts are edited in the WordPress
+  editor.
 
 ## Figma (MCP)
 

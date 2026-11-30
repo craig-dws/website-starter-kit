@@ -161,6 +161,15 @@ this skill.
 - **Nested slugs need a published-then-drafted parent.** `create-post` has no slug field, and a
   born-draft parent gets an empty `post_name`, so a child comes out at `/child` not `/parent/child`.
   Create the parent published, verify its slug, then revert it to draft.
+- **A page template's content slot is a Template Content Area, never Post Content.** A template
+  that wraps Breakdance-designed pages (for example to add the `<main>` landmark) renders every page
+  correctly with Post Content in it, and the builder then refuses to open any page under it ("The
+  template does not contain a Template Content Area element"). Found on Ende Urology, Breakdance
+  3.0.1, 30 November 2026. On a theme-free site the Template Content Area appears to render as a `div`
+  classed `bde-themeless-template-content-area` (read from staging, not yet proven in the builder);
+  `bde-post-content` in a page template is the fault. Open one
+  page under the template in the builder before the template counts as done. Single-post templates
+  for blog posts use Post Content by design.
 - **A hover/focus-only reveal is dead on touch.** A tap fires neither `:hover` nor `:focus-visible`, so
   any dropdown or expanding panel must also key off `:focus` (keep the `:focus-visible` ring separate).
 
