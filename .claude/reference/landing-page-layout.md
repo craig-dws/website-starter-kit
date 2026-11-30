@@ -42,6 +42,10 @@ the project's design source. Written from Craig's reviews of the Aatach landing 
 - **Never turn a content section into a call-to-action row.** A section's own text stays a normal
   section. A Get a quote button that the copy places under a section is a plain button there, not a
   band.
+- **Every button stays readable on its background.** An outline button on a coloured band takes
+  the band's text colour (white on the red band), never the site's red. Check every button on the
+  page shows its words, logged out, before handing over. *Aatach, 30 November 2026: the second
+  button in each red band was red on red and looked empty.*
 - **Never two coloured bands close together.** Separate them with at least one normal section.
 
 ## Lists and labels
