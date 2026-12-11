@@ -65,8 +65,10 @@ og:image of at least 1200 by 630, canonicals set correctly.
 - sitemap.xml exists and lists the public pages with sensible lastmod dates.
 - llms.txt present if the project uses AI-specific documentation.
 
-Note: a staging environment may deliberately block crawlers. Flag whether a
-disallow is a staging guard to lift at launch rather than a real fault.
+Note: staging must carry a robots `noindex` tag on every page until launch.
+That is a staging guard for a person to lift on the live site at launch, not a
+fault, and never recommend removing it on staging. A staging page WITHOUT
+`noindex` is a critical fault: it is open to Google now. Report it first.
 
 ### 5. Core Web Vitals and performance signals
 - Below-the-fold images lazy-loaded.

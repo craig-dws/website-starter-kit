@@ -8,6 +8,14 @@ and clear them before launch. This is the log-side companion to `.claude/referen
 Add a row the moment something is found that only a human or the connected session can finish. Tick and
 date each as it is done.
 
+## Search engines (human, at setup and at launch)
+- [ ] **At setup: staging carries `noindex`.** Tick "Discourage search engines" in Settings, Reading,
+  or confirm the header code adds it, then check the home page source shows `noindex`. Re-check at
+  every gate. A staging copy without it can be indexed by Google and compete with the client's site.
+- [ ] **At launch, on the live site only: take `noindex` off.** Untick the setting and remove any
+  `noindex` header code, then check the live home page source no longer shows `noindex` and that
+  `robots.txt` does not block the site. Never do this on staging.
+
 ## wp-admin (human, no MCP route)
 - [ ] **Stale / duplicate media** — the build cannot delete media, only post it, so a name clash leaves
   a `-1` suffix. List the ids to delete and any file to re-upload for a clean slug.

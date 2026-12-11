@@ -92,6 +92,10 @@ Run it with the transition you are at. It reports; a human approves.
   is requested from ZilvaEdge; bugs are fixed on site. Record the reviewed site
   state at the gate.
 - Launch: backed up, rollback documented, promoted by a human. Approved by: PM.
+- **Search engines, at every gate before launch:** the staging home page source
+  carries a robots `noindex` tag. If it does not, the gate does not pass until a
+  person puts it back. **At launch:** a person takes `noindex` off on the live
+  site only, and checks the live page source no longer shows it.
 - **Gate 3c precondition: content reconciliation complete.** Before launch can be
   signed, confirm the Doc has been refreshed to match the launched site, so
   ZilvaEdge's records and the site agree at the point authority transfers to the

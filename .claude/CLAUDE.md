@@ -107,6 +107,15 @@ refreshed at launch when the PM runs ZilvaEdge's content reconciliation.
 ## Don'ts
 - Do not run destructive shell commands (rm -rf, sudo).
 - Never write to the live site. Staging, or a disposable copy of the site, only.
+- **Staging stays out of Google until launch.** Every staging page's source carries a robots
+  `noindex` tag, from "Discourage search engines" in Settings, Reading, or from header code, until a
+  person launches the site. Never untick that setting, delete that header code, set an SEO plugin's
+  site or page robots to index, or open up `robots.txt` on staging, and never recommend any of those
+  as a fix: an audit saying crawlers should be allowed is about the launched site. Check the home
+  page source when you first connect and in the final check. If `noindex` is missing, say so to the
+  operator in that reply and add it to the top of `build-log/CLEANUP.md`. Taking it off is a launch
+  step a person does on the live site. (Mitch, 11 December 2026: EES and Endeurology both reached
+  launch without it.)
 - Do not commit secrets. The connection file says where this project's site credential
   lives, and it is never in the repo.
 - Do not invent eyebrow labels. A small label above a section heading is built only where the

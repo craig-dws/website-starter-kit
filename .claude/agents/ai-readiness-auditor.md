@@ -54,9 +54,11 @@ Fetch `${STAGING_URL}/robots.txt`. Confirm:
 Common issues: a blanket disallow, or AI bots not explicitly allowed. Report the
 gap and the exact rule to change; do not edit the file.
 
-Note: a staging environment may deliberately block all crawlers. Flag whether
-what you see is a staging guard that must be lifted at launch, rather than a
-real misconfiguration, and say so in the finding.
+Note: staging must carry a robots `noindex` tag on every page until launch, and
+may block crawlers too. That is correct, not a fault: report it as a staging
+guard for a person to lift on the live site at launch, and never recommend
+removing it on staging. The reverse IS a fault: a staging page with no
+`noindex` is open to Google now. Report it as Critical, first in the report.
 
 ### Step 2: server-side rendering
 Fetch the raw HTML for each key page and confirm the main content is present
