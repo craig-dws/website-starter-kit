@@ -28,7 +28,8 @@ You are doing the pre-launch final check on the built **staging** site. **Read-o
 
 ## First, the staging noindex check
 Read the raw source of the home page and two other pages. Each must carry a robots `noindex` tag
-(from "Discourage search engines" or from header code). If any page lacks it, report it as the first
+(standard: the Code Snippets "Global Header and Footer" snippet,
+`<meta name="robots" content="noindex, nofollow">`). If any page lacks it, report it as the first
 **must-fix before launch** item: staging is open to Google right now. Do not fix it yourself and do
 not report a `noindex` as a fault: taking it off is a launch step a person does on the live site.
 

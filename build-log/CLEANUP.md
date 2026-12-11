@@ -9,11 +9,13 @@ Add a row the moment something is found that only a human or the connected sessi
 date each as it is done.
 
 ## Search engines (human, at setup and at launch)
-- [ ] **At setup: staging carries `noindex`.** Tick "Discourage search engines" in Settings, Reading,
-  or confirm the header code adds it, then check the home page source shows `noindex`. Re-check at
+- [ ] **At setup: staging carries `noindex`.** Confirm Code Snippets is active and its "Global Header
+  and Footer" snippet holds `<meta name="robots" content="noindex, nofollow">` in the head box (it
+  comes with the DWS starter site; add it if missing), then check the home page source shows
+  `noindex`. Re-check at
   every gate. A staging copy without it can be indexed by Google and compete with the client's site.
-- [ ] **At launch, on the live site only: take `noindex` off.** Untick the setting and remove any
-  `noindex` header code, then check the live home page source no longer shows `noindex` and that
+- [ ] **At launch, on the live site only: take `noindex` off.** Remove the line from the Code Snippets
+  "Global Header and Footer" snippet and untick "Discourage search engines" if it was ticked, then check the live home page source no longer shows `noindex` and that
   `robots.txt` does not block the site. Never do this on staging.
 
 ## wp-admin (human, no MCP route)

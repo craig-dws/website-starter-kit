@@ -108,8 +108,13 @@ refreshed at launch when the PM runs ZilvaEdge's content reconciliation.
 - Do not run destructive shell commands (rm -rf, sudo).
 - Never write to the live site. Staging, or a disposable copy of the site, only.
 - **Staging stays out of Google until launch.** Every staging page's source carries a robots
-  `noindex` tag, from "Discourage search engines" in Settings, Reading, or from header code, until a
-  person launches the site. Never untick that setting, delete that header code, set an SEO plugin's
+  `noindex` tag until a person launches the site. The standard method is the DWS starter site's Code
+  Snippets snippet "Global Header and Footer", whose head box holds
+  `<meta name="robots" content="noindex, nofollow">`; every staging site migrated from the starter
+  should arrive with it. "Discourage search engines" in Settings, Reading is a backup, not a
+  replacement. When you first connect, record whether the Code Snippets plugin is active and the
+  tag shows in the home page source. Never deactivate Code Snippets, edit or disable that snippet,
+  untick that setting, set an SEO plugin's
   site or page robots to index, or open up `robots.txt` on staging, and never recommend any of those
   as a fix: an audit saying crawlers should be allowed is about the launched site. Check the home
   page source when you first connect and in the final check. If `noindex` is missing, say so to the
