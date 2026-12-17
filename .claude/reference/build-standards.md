@@ -85,6 +85,32 @@ still-moving layout wastes work.
   top/utility bar, if used, one row trimmed to what fits (phone and hours, drop the address if
   needed); at most two single rows, neither wraps.
 - Built from `design/sitemap.md`, correct labels and slugs.
+- **The menu is Breakdance's Menu Builder element**, never separate links and containers (see the
+  next section). Every submenu opens from its label as well as its arrow, on click and on tap.
+
+## Use Breakdance's dedicated element where one exists (WordPress plus Breakdance)
+- **Where Breakdance has a dedicated element for a component, build it with that element, never a
+  lookalike assembled from Divs, containers and Text Links.** Menus use the **Menu Builder**. Sliders
+  and carousels, tabs, accordions and popups use their own elements (confirm the element's name in the
+  builder's Add panel on the install). Repeating content uses the **Post Loop Builder**, and an On This
+  Page list uses a table-of-contents element. **Forms use the site's form tool**: the agency default is
+  Gravity Forms embedded in the page (`docs/24` in the design system), or Breakdance's **Form Builder**
+  where the project records that choice. Never a hand-written HTML form. Agency rule (Jerald and Craig,
+  17 December 2026).
+- **Why.** The dedicated element is how a person edits the thing in the builder: adding a menu item, a
+  slide or a tab is one action, not a rebuild. It also carries the behaviour (dropdowns that open from
+  the label on click and tap, keyboard support, the mobile menu), which a lookalike has to reinvent and
+  usually only half does. Breakdance's own guidance says its AI-facing Fundamental elements work
+  alongside the specialised ones, and a specialised feature uses its corresponding element.
+- **`html-to-page` cannot make these.** It builds only from the Fundamental primitives, so a menu or
+  slider passed in as HTML comes out as exactly the lookalike this rule forbids. Place the dedicated
+  element with the element tools (`edit-post`, `set-element-*`). **Whether the connection can place and
+  fill a Menu Builder is unproven:** test it on the first build that needs one and record the result in
+  `limitations.md`. If it cannot, leave a clearly labelled placeholder, write click steps for a person
+  to add the element, and stop. Never fall back to a lookalike because the real element was awkward.
+- *Found on SP&R, December 2026 (Jerald): the header menu was built by hand from separate links and
+  containers. It was hard to edit, and the Our Services submenu opened only from its arrow, not from its
+  label. Rebuilt with the Menu Builder.*
 
 ## Interactive states
 - Menu items change colour on hover; buttons change background or text; dropdown items get a hover

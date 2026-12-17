@@ -92,6 +92,12 @@ this skill.
   element by element.
 - Reserve `edit-post` and the `set-element-*` tools for loops, forms and dynamic widgets,
   and for what `html-to-page` cannot express.
+- **Use the dedicated element wherever Breakdance has one: Menu Builder for menus, its own
+  elements for sliders, tabs, accordions and popups, the site's form tool for forms.** `html-to-page`
+  builds only Fundamental primitives, so a menu or slider passed in as HTML becomes a hand-built
+  lookalike that is hard to edit and half-reinvents the behaviour (SP&R, December 2026: the Our
+  Services submenu opened only from its arrow). Place the real element with the element tools; if the
+  connection cannot, leave a placeholder and click steps for a person. See `build-standards.md`.
 - **Populate the native Global Settings, not only CSS variables.** `insert-css-variables` and
   `insert-stylesheet` build the CSS-variable and class layer the pages reference, but they do
   NOT fill Breakdance's native Global Settings: the Colours (Brand, Text, Headings, Links,

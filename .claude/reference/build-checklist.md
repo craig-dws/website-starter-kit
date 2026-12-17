@@ -96,6 +96,12 @@ change a standard there, this is the per-page tick-list.
   in `get-post-tree` that a multi-paragraph passage is a single element, since `html-to-page` otherwise
   splits `<p>` tags into separate elements; consolidate if it split (see limitations.md).
 - Structure is shallow and sensibly grouped, scannable by a person.
+- **Every component Breakdance has a dedicated element for is that element**, read from the element
+  tree (`get-post-tree`), not a cluster of Div and Text Link elements styled to look like one: the
+  header menu is a **Menu Builder**; sliders, tabs, accordions and popups are their own elements; forms
+  are the site's form tool, never a hand-written HTML form (`build-standards.md`, Use Breakdance's
+  dedicated element). Then click each submenu's **label**, not only its arrow, on desktop and at
+  mobile width: the submenu must open from either.
 - **After any template change that applies to pages, one page under it still opens in the builder.**
   The template's content slot is a Template Content Area, never Post Content (`build-standards.md`). Every page can render perfectly while the builder refuses all of them, so
   this is a person's check in their logged-in browser, like the page editability check below.

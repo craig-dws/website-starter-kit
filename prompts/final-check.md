@@ -65,6 +65,11 @@ not report a `noindex` as a fault: taking it off is a launch step a person does 
      its card, footer column or grid track still reads as broken, and a zero-minimum grid track
      (`minmax(0, <fr>)`) will squeeze one until it does.
 
+   Also confirm **every menu, slider, tab set, accordion and form is Breakdance's dedicated element**
+   (Menu Builder for the header menu, the site's form tool for forms), read from the element tree with
+   `get-post-tree`, not a lookalike built from Divs and Text Links. Click each submenu's label, not only
+   its arrow, on desktop and at mobile width: it must open from either. A lookalike is must-fix.
+
    Also confirm **every external link opens in a new tab** (`target="_blank"` plus
    `rel="noopener noreferrer"`) and no internal link does, reading the rendered `<a>` tags so links
    inside FAQ answers and other rich-text fields are covered.

@@ -62,6 +62,9 @@ build's own log.
   the developer's approval. So try the REST menu routes with that login; if they refuse, stop and
   ask whether a person builds the menus in wp-admin from your click steps, or the links are typed
   into the header.
+  **Either way the header menu is Breakdance's Menu Builder element**, with the links inside it, never
+  separate link and container elements in the header (SP&R, December 2026: a hand-built menu was hard
+  to edit and its Our Services submenu opened only from the arrow). See `build-standards.md`.
 - **Whether the connection can create custom content types is unproven.** Check its list of
   abilities first. If it cannot, write numbered click steps for a person and stop. Never install a
   plugin without asking.
