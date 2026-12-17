@@ -231,8 +231,9 @@ wait to be asked. Then build one page, verify it with a screenshot diff against 
 pack's `reference-*.png` where there is a pack, that Figma frame where there is not),
 record it in `build-log/pages/`, and stop for my review before the next. Take the
 screenshot with the chrome-devtools MCP, which runs headless and needs no visible browser pane;
-if `/mcp` does not list chrome-devtools, tell me to add it rather than falling back to
-measurements only.
+if `/mcp` does not list chrome-devtools, tell me to add it and stop; never fall back to another
+browser or to measurements only. Run an editor check every batch as well, in the logged-in Chrome
+window through Claude in Chrome (look only, save nothing), per `build-standards.md`, Checking the build.
 
 ## Start now
 Do Stage 0 and give me the summary. Then propose Stage 1 and wait for me.

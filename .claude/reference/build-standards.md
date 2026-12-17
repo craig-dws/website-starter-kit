@@ -53,8 +53,9 @@ base kit, anti-AI-look, house style) live in the `discoverweb-design-standard` s
 
 ## Image sourcing (a pass after the build, not during it)
 Finding or creating the real images is its own pass once the layout is built, driven by the
-**Outstanding images** lists in the page records. See `prompts/source-images.md`. For each
-placeholder, in order:
+**Outstanding images** lists in the page records. See `prompts/source-images.md`. The media library
+was already checked during the build (Building in Breakdance), so the placeholders left are the slots
+nothing there fitted. For each placeholder, in order:
 1. **Client gallery first.** If the client supplied a gallery, search it for an image that fits the
    slot's subject and orientation, and use it if there is a genuine match.
 2. **Else stock or AI.** If there is no gallery match, source a stock image or generate one, fit for
@@ -111,6 +112,54 @@ still-moving layout wastes work.
 - *Found on SP&R, December 2026 (Jerald): the header menu was built by hand from separate links and
   containers. It was hard to edit, and the Our Services submenu opened only from its arrow, not from its
   label. Rebuilt with the Menu Builder.*
+
+## Building in Breakdance (WordPress plus Breakdance)
+Agency rules from Jerald, adopted 17 December 2026 (Craig approved), fitted to how the AI builds
+through the Breakdance connection.
+- **Native elements, no HTML or Code elements, so the client can edit everything in the builder.**
+  Never a Code Block or HTML Code element for content or layout. Three named exceptions, each recorded
+  in the page record: (a) a **form** is the site's Gravity Forms form placed in Breakdance's Shortcode
+  element (the agency choice; Breakdance's Form Builder only where the project records it); (b) an
+  **image placeholder** block (`image-placeholder.md`), which is temporary and replaced in the image
+  pass; (c) a **video or map embed** goes in Breakdance's own embed (oEmbed) element, and a raw
+  `<iframe>` only where that element cannot show it, recorded as a deviation. Confirm the embed
+  element on its first use and record the result in `limitations.md`.
+- **Responsive through Breakdance's breakpoints.** Every responsive value sits on a registered
+  Breakdance breakpoint (read with `get-breakpoints`), stored on the class in the Selectors panel or
+  on an element's own per-breakpoint control, where a person can edit it. Never an `@media` query
+  outside the registered breakpoints, and never responsive CSS hidden in a Code Block. The
+  AI-built Fundamental elements have no per-element design controls, so for them the class is the
+  native place.
+- **An element's built-in setting before CSS.** Where an element has a native control for the
+  property (FAQ, Menu Builder, Post Loop, form, slider), set it there; `limitations.md` explains how
+  to find the property path. Write CSS only where no control exists.
+- **Unavoidable CSS follows the class naming convention** (`class-naming.md` in a build, `docs/28`
+  in the design system): a `pg-` or `sc-` class in the Selectors panel, findable and checkable in one
+  place. Not CSS inside an element's own Advanced, Custom CSS box. That box is allowed only for a
+  developer's hand fix, logged in `build-log/` so the next person can find it.
+- **Use the site's existing design style.** On a new site that is the approved design system; on a
+  page added to an existing site, what the site already does (the `existing-site-page` skill). Never a
+  new colour, type or spacing value to suit one page.
+- **Reuse before inventing.** Use the reusable-section register (`build-log/GLOBAL-BLOCKS.md`) and the
+  page type's reference design. Where neither covers it, duplicate the closest existing structure on
+  the site and adapt it, rather than inventing a new layout.
+- **Images: media library first, then a placeholder.** While building a page, look in the site's
+  media library for an image that genuinely fits the slot's subject and orientation, and use it. Only
+  where nothing fits, put a placeholder (`image-placeholder.md`) and log it for the image pass.
+
+## Checking the build: which browser for which check
+- **Visual checks use the Chrome DevTools connection only** (the chrome-devtools MCP, headless). It
+  must be connected for every visual check. If it is not, stop and reconnect it; never fall back to
+  another browser, the browser pane, or measurements alone.
+- **The logged-in browser is for admin and editor checks only** (the builder, the templates list,
+  wp-admin screens), never for visual checks, which must see what a logged-out visitor sees.
+- **Editor checks run in the logged-in Chrome window through Claude in Chrome**, not the DevTools
+  profile, which is not logged in. Open the page or template in the Breakdance editor, confirm it
+  opens as editable elements with no error, and close it. **Look only: never save, update, publish
+  or change a setting there.** If Claude in Chrome is not connected, the developer does the check in
+  their own logged-in browser, as before.
+- **An editor check every build batch**, alongside the visual check, not only at the end. A page
+  that renders but will not open in the builder is then caught on the first batch.
 
 ## Interactive states
 - Menu items change colour on hover; buttons change background or text; dropdown items get a hover

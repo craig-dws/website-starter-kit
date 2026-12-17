@@ -111,7 +111,9 @@ build's own log.
 - **The builder check needs a person.** Claude's browser is logged out of WordPress, so before a
   page is called finished the developer opens it in the builder in their own logged-in browser,
   confirms it opens with no error, and saves nothing. On Halo Care the check stalled until the
-  developer did it in their own browser.
+  developer did it in their own browser. **Superseded 17 December 2026:** Claude now does this check
+  in the logged-in Chrome window through Claude in Chrome, look only (`build-standards.md`, Checking
+  the build); the developer does it only when Claude in Chrome is not connected.
 - **When two chats on one machine both want the browser,** the second checks the page in headless
   Chrome with its own profile rather than waiting.
 - **A developer's change to a design decision is a decision, not a fix.** Ende's header was changed
