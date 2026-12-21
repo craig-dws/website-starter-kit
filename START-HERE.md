@@ -98,7 +98,7 @@ Every prompt:
 - **Status.** `prompts/status.md`. Where the build is, plus the outstanding lists.
 - **Review and changes.** `prompts/review-and-changes.md`. Review the site, or apply a punch-list, one at a time.
 - **Final check.** `prompts/final-check.md`. Pre-launch sweep: links, spelling, grammar, consistency, technical SEO.
-- **Triage final check.** `prompts/triage-final-check.md`. Turns the report into an AI fix-plan plus a tab-per-fix-type tracker (a Google Sheet you drag in).
+- **Triage final check (required).** `prompts/triage-final-check.md`. Makes the developer's human checks spreadsheet (give it to the developer for the final checks), an AI fix-plan, a tab-per-fix-type tracker, and `build-log/LAUNCH-ITEMS.md` for the separate launch task. Launch, email and search visibility items never go in the developer's checks.
 
 To paste a prompt: open this folder in Claude Code, copy the file's contents into the chat, and send it.
 

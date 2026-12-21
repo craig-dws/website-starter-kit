@@ -14,9 +14,8 @@ date each as it is done.
   comes with the DWS starter site; add it if missing), then check the home page source shows
   `noindex`. Re-check at
   every gate. A staging copy without it can be indexed by Google and compete with the client's site.
-- [ ] **At launch, on the live site only: take `noindex` off.** Remove only the noindex line from WPCode
-  Lite's Header & Footer Header box, leaving any tracking code and untick "Discourage search engines" if it was ticked, then check the live home page source no longer shows `noindex` and that
-  `robots.txt` does not block the site. Never do this on staging.
+- **At launch, taking `noindex` off is a launch item**, in `build-log/LAUNCH-ITEMS.md`, not here: it is
+  not part of the developer's final checks.
 
 ## wp-admin (human, no MCP route)
 - [ ] **Stale / duplicate media** — the build cannot delete media, only post it, so a name clash leaves

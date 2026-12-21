@@ -28,7 +28,7 @@ this is the quick index of what each prompt is for and when to reach for it.
 | `review-and-changes.md` | After a build or stage, or to apply a punch-list | Reviews the built site against the standards, or applies changes one at a time. |
 | `export-content.md` | After any session that changed copy, and before launch | Exports the live text of every page into `content/_live/` and commits it, so what the site says is in git. Breakdance keeps copy in the database, so without this there is no evidence of a heading someone changed in the UI. |
 | `final-check.md` | Before launch, once pages are built | Pre-launch sweep of the whole site: broken links, spelling, grammar, consistency, house style. Reports, does not fix. |
-| `triage-final-check.md` | After a final check | Turns the report into an AI fix-plan plus a tab-per-fix-type tracker (a Google Sheet you drag in) with page, URL, section, issue, fix and owner. Triages, does not fix. |
+| `triage-final-check.md` | After a final check, **required** | Makes the **developer's human checks spreadsheet** (every check only a person can do, with Pass/Fail and Notes), which the final checks task is worked from. Also an AI fix-plan, a tab-per-fix-type tracker, and `build-log/LAUNCH-ITEMS.md`: launch, email and search visibility items, kept out of the developer's checks for the separate launch task. Triages, does not fix. |
 
 ## Rough order over a project
 0. **`export-design-pack.md`**, once the design is final, on the machine with the Figma connection. Do it
@@ -42,7 +42,10 @@ this is the quick index of what each prompt is for and when to reach for it.
 4. **`source-images.md`**, then **`seo-meta.md`** once pages exist.
 5. **`review-and-changes.md`** for sign-off, then **`export-content.md`** to put what the site
    actually says into git, then **`final-check.md`** for the pre-launch sweep, then
-   **`triage-final-check.md`** to turn the report into a fix-plan and tracker.
+   **`triage-final-check.md`** (required) to turn the report into the developer's human checks
+   spreadsheet, a fix-plan, a tracker and the launch items list. **Give the developer the
+   spreadsheet for the final checks**; launch, email and search visibility items go to one separate
+   launch task, never to the developer's checks.
 
 `plan-changes.md` runs whenever client feedback arrives, and `status.md` any time you want to see where
 the build stands.

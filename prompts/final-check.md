@@ -7,7 +7,8 @@ landmarks, alt, canonical, image weight), across every page. It does **not** che
 descriptions, schema / structured data, or cache / performance, which are all done **after** the build
 and are never launch blockers. **Read-only** — it reports, it does not fix. Copy fixes go onto the site
 and into `content/{slug}.md`; build fixes go through `review-and-changes.md`. Run it when the pages are
-built and before launch.
+built and before launch, **then always run `triage-final-check.md`**: it turns this report into the
+developer's human checks spreadsheet and keeps launch, email and search visibility items out of it.
 
 ---
 
