@@ -131,7 +131,9 @@ build prefixes them as `.claude/reference/class-naming.md` says (`sw-`, `gb-`, `
 - **`create-post` has no slug field, and a page born as a draft gets an empty `post_name`.** So a
   child parented to a born-draft parent loses the parent path segment (`/glaucoma` instead of
   `/eye-conditions/glaucoma`). This has bitten twice. **→** To mint a nested slug, create the parent
-  **published**, verify its slug, then revert it to draft.
+  **published**, verify its slug, and leave it published with noindex set. Never revert it to draft:
+  a page waiting for client approval stays published and noindexed so the client can open it (Craig,
+  21 December 2026).
 - **`html-to-page` builds from the Fundamental `F*` primitives** (`FText`, `FTextLink`, `FImage`,
   `FSvgIcon`, `FRichText`, ...). *(beta)* There is **no `FContainer`**, and an empty `<div>` comes back
   as an `FText` that cannot take children. **→** Fetch the `F*` schema (not the plain element name)

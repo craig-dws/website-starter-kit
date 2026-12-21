@@ -164,9 +164,11 @@ this skill.
   fix:** author the block as one Fundamental Text with `tag=div`, the `<p>` tags inside, and the site's
   prose/body class; confirm in `get-post-tree` it is a single element. (FRichText rejected: unproven and
   would split the site across two methods.)
-- **Nested slugs need a published-then-drafted parent.** `create-post` has no slug field, and a
+- **Nested slugs need a published parent.** `create-post` has no slug field, and a
   born-draft parent gets an empty `post_name`, so a child comes out at `/child` not `/parent/child`.
-  Create the parent published, verify its slug, then revert it to draft.
+  Create the parent published, verify its slug, and leave it published with noindex set. Never
+  revert it to draft: a page waiting for client approval stays published and noindexed so the client
+  can open it (Craig, 21 December 2026).
 - **A page template's content slot is a Template Content Area, never Post Content.** A template
   that wraps Breakdance-designed pages (for example to add the `<main>` landmark) renders every page
   correctly with Post Content in it, and the builder then refuses to open any page under it ("The
