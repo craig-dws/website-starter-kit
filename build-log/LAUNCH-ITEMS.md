@@ -21,6 +21,9 @@ Add a line the moment one is found, with why and anything known. Tick and date e
 - [ ] **SEO at launch**: page titles, meta descriptions, site title template and description, schema,
   redirects.
 
+- [ ] **301 redirects from the old Contact and About addresses** on the client's current site to
+  `/contact-<business-name>/` and `/about-<business-name>/`. Fill in the old and new addresses.
+
 ## The launch
 - [ ] **Remove the build connection plugin** (Agent Connector or similar) from the live site.
 - [ ] Backup, rollback plan, production move, DNS and SSL.

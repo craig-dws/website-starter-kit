@@ -252,7 +252,8 @@ The output must be navigable and editable by a person in the builder, not just c
   `contact-<business-name>` (e.g. `about-eastwood-eye-surgery`, `contact-eastwood-eye-surgery`).
   Agency default, it helps branded-intent searches. (Mildly redundant where the production domain
   already contains the business name, but keep it as the default for consistency.)
-  **`/contact-us/` and `/about-us/` are never acceptable**, on any build. They carry no brand or
+  **`/contact-us/`, `/contact/`, `/about-us/` and `/about/` are never acceptable** on a site we build.
+  They carry no brand or
   service term and win nothing in branded-intent search.
   **This rule outranks a sitemap that says otherwise.** A sitemap will often default these two
   slugs to the existing live URL to preserve ranking history. That is the wrong trade: take the
@@ -263,6 +264,15 @@ The output must be navigable and editable by a person in the builder, not just c
   sitemap had set `/contact-us/` and it had to be undone after the page was built, costing 42
   internal link repairs across the header, footer and five pages, plus a 301 that must now be
   recreated on production at migration.)
+  **Read the page list the build actually uses**, whichever file holds it: `design/sitemap.md`,
+  `sitemap.md` or `page-inventory.csv` with `PAGE-INVENTORY.md`. **A wrong address is a defect to fix,
+  not a question for Craig**, who has settled it. (SP&R Group, 22 December 2026: the page list was
+  `page-inventory.csv` and set `/contact-us/`, there was no `design/sitemap.md` for the gate to read, and a
+  review that spotted it on 4 December filed it as "Craig to decide", so it stayed.)
+  **Writing the business name:** the name the client trades under, lower case, hyphens for spaces,
+  "&" and punctuation dropped, no "Pty Ltd". SP&R Group is `contact-spr-group`.
+  **The one exception** is a page on an existing live site we did not build (`existing-site-page`
+  skill): never rename its addresses.
 
 ## Recovery before risky writes
 - A recovery path must exist before a write that would lose real work: a manual snapshot, or

@@ -30,7 +30,10 @@ human-approved gates.
      there is no design, the **already-built sibling page of the same type** to copy the pattern from
      (e.g. the built Glaucoma page for a new condition page). Most pages after the first of a type have
      no design, so a built sibling is the usual reference. Identify a Figma frame by node id, never by name.
-   - The **slug** (from the sitemap).
+   - The **slug** (from the sitemap or `page-inventory.csv`). **For the Contact or About page it is
+     `contact-<business-name>` or `about-<business-name>`, whatever the page list says**
+     (`build-standards.md`, SEO basics). If the list says `/contact-us/`, `/contact/`, `/about-us/` or `/about/`,
+     correct the list, tell me in one line, and build at the right address.
    - The **content**. Source it from `content/{slug}.md`, the approved copy ZilvaEdge released.
      **If there is no file for this page, stop.** Tell me to request the page from ZilvaEdge
      through ClickUp; it comes back as released content. Do not write the copy yourself and do

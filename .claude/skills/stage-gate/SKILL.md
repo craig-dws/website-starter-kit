@@ -20,7 +20,8 @@ Run it with the transition you are at. It reports; a human approves.
   audience, sitemap, competitive summary, and the chosen build target recorded.
 - Approved by: PM and client. Confirm the approval is recorded.
 - **Slug check on the sitemap. This one blocks.** Read every slug in
-  `design/sitemap.md` against the SEO basics in
+  the page list the build uses (`design/sitemap.md`, `sitemap.md` or `page-inventory.csv`; if there
+  is none, the check has not been done and the gate does not pass) against the SEO basics in
   `.claude/reference/build-standards.md`, before any page is built. In
   particular: the About and Contact pages carry the business name
   (`about-<business-name>`, `contact-<business-name>`), and **`/contact-us/` and
@@ -86,6 +87,10 @@ Run it with the transition you are at. It reports; a human approves.
 - QA: breakpoints, cross-browser (Chrome DevTools MCP, headless), WCAG 2.2 AA
   (human-certified), Core Web Vitals, token and component adherence, design
   versus build diff. See pilot-artefacts/08_qa_and_accessibility_checklist.md.
+- **Contact and About addresses, checked on the rendered staging site:** the Contact page is at
+  `/contact-<business-name>/`, the About page at `/about-<business-name>/`, and no menu, footer,
+  button or link points to `/contact-us/`, `/contact/`, `/about-us/` or `/about/`. A wrong one blocks QA.
+  Any old address on the current live site is listed for a 301 at launch.
 - UAT: the client reviews the staging site. Triage feedback by class (docs/25):
   design changes go back to Figma; copy fixes are made on the site, because the
   site is what the client is signing off; new copy, a new page or a new section

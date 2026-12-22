@@ -34,6 +34,17 @@ Read the raw source of the home page and two other pages. Each must carry a robo
 **must-fix before launch** item: staging is open to Google right now. Do not fix it yourself and do
 not report a `noindex` as a fault: taking it off is a launch step a person does on the live site.
 
+## Second, the Contact and About addresses
+The Contact page must be at `/contact-<business-name>/` and the About page at
+`/about-<business-name>/` (`build-standards.md`, SEO basics). Open both, then search the rendered
+source of every page, header, footer and mobile menu included, for links to `/contact-us/`,
+`/contact/`, `/about-us/` or `/about/`. A page at one of those addresses, or any link to one, is
+**must-fix before launch**, even where the sitemap, page list or an earlier review allows it. Do not
+report it as a question for Craig. List every page and link that has to change. Then open the
+client's current live site: if its Contact or About page has a different address, add the 301
+redirect (old address to new) to the report for the launch list. **Skip this section on an existing
+live site we did not build**, where addresses are never renamed.
+
 ## Check, and report findings grouped by these headings
 
 1. **Broken links.** Every internal and external link on every page. An internal link that 404s to a

@@ -79,6 +79,12 @@ change a standard there, this is the per-page tick-list.
   cannot bind media, so images are URL-referenced; a human binds them in the builder for `srcset` as
   a batch pass. Never an external (Figma) URL.
 
+## Page address
+- **The Contact page is `/contact-<business-name>/`** and the About page `/about-<business-name>/`,
+  never `/contact-us/`, `/contact/`, `/about-us/` or `/about/` (`build-standards.md`, SEO basics). If
+  the page list says otherwise, correct the page list before building. Menus, buttons and links use
+  the same address.
+
 ## Accessibility
 - Heading order is sane; colour contrast meets WCAG 2.2 AA.
 - Focus states are visible; images carry the correct alt.
